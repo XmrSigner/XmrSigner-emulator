@@ -7,6 +7,8 @@ from xmrsigner.models.settings import Settings, SettingsConstants
 from xmrsigner.models.singleton import Singleton
 from enum import Enum
 
+print('=> backend: emulator')
+
 
 class CameraMode(Enum):
     Screen = 1
