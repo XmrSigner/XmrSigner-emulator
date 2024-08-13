@@ -155,18 +155,18 @@ class desktopDisplay(threading.Thread):
             self.camera_var.set(load('defaultCam', self.available_cameras[0]))  # TkInter is so a clusterfuck!!!
 
         def key_handler(event):
-
+            if(event.keysym=="Escape"): self.callback()
             if(event.keysym=="Up"): GPIO.set_input(HardwareButtons.KEY_UP_PIN, GPIO.HIGH)
             if(event.keysym=="Down"): GPIO.set_input(HardwareButtons.KEY_DOWN_PIN, GPIO.HIGH)
             if(event.keysym=="Left"): GPIO.set_input(HardwareButtons.KEY_LEFT_PIN, GPIO.HIGH)
             if(event.keysym=="Right"): GPIO.set_input(HardwareButtons.KEY_RIGHT_PIN, GPIO.HIGH)
-
             if(event.keysym in ("1", "KP_1") ): GPIO.set_input(HardwareButtons.KEY1_PIN, GPIO.HIGH)
             if(event.keysym in ("2", "KP_2") ): GPIO.set_input(HardwareButtons.KEY2_PIN, GPIO.HIGH)
             if(event.keysym in ("3", "KP_3") ): GPIO.set_input(HardwareButtons.KEY3_PIN, GPIO.HIGH)
-
+            if(event.keysym in ("q", "Q") ): GPIO.set_input(HardwareButtons.KEY1_PIN, GPIO.HIGH)
+            if(event.keysym in ("a", "A") ): GPIO.set_input(HardwareButtons.KEY2_PIN, GPIO.HIGH)
+            if(event.keysym in ("z", "Z") ): GPIO.set_input(HardwareButtons.KEY3_PIN, GPIO.HIGH)
             if(event.keysym=="Return"): GPIO.set_input(HardwareButtons.KEY_PRESS_PIN, GPIO.HIGH)
-
         self.root.bind("<Key>", key_handler)
 
         self.btnRecord = Button(self.root, text="○", command=self.record_toggle, bg='#ED5F00', fg='#FFFFFF')
