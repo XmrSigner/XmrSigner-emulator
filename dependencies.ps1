@@ -1,4 +1,4 @@
-$MONERO_SIGNER_DIR = "..\MoneroSigner"
+$MONERO_SIGNER_DIR = "..\XmrSigner"
 $EMULATOR_DIR = "."
 $DIST_DIR = "dist"
 $BUILD_DIR = "build"
@@ -14,5 +14,5 @@ refreshenv
 
 mkdir "C:\xmrsigner"
 cd "C:\xmrsigner"
-git clone https://github.com/DiosDelRayo/MoneroSigner.git
-git clone https://github.com/DiosDelRayo/monerosigner-emulator.git
+git clone https://github.com/XmrSigner/xmrsigner.git
+git clone https://github.com/XmrSigner/xmrsigner-emulator.git

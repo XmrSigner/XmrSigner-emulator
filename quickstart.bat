@@ -1,6 +1,6 @@
 @echo off
 
-set MONERO_SIGNER_DIR=..\MoneroSigner
+set XMR_SIGNER_DIR=..\XmrSigner
 set EMULATOR_DIR=.
 set DIST_DIR=dist
 set BUILD_DIR=build
@@ -17,7 +17,7 @@ if "%1"=="clean" goto clean
 
 :load
 mkdir "%EMULATOR_DIR%\emulator"
-xcopy /E /I "%MONERO_SIGNER_DIR%\src" "%EMULATOR_DIR%\emulator"
+xcopy /E /I "%XMR_SIGNER_DIR%\src" "%EMULATOR_DIR%\emulator"
 xcopy /E /I "%EMULATOR_DIR%\src" "%EMULATOR_DIR%\emulator"
 goto end
 
@@ -40,9 +40,9 @@ mkdir "%DIST_DIR%" 2>nul
 mkdir "%BUILD_DIR%" 2>nul
 rmdir /S /Q "%BUILD_DIR%"
 rmdir /S /Q "%DIST_DIR%"
-xcopy /E /I "%MONERO_SIGNER_DIR%\src" "%BUILD_DIR%"
+xcopy /E /I "%XMR_SIGNER_DIR%\src" "%BUILD_DIR%"
 xcopy /E /I /Y "%EMULATOR_DIR%\src" "%BUILD_DIR%"
-pyinstaller --onefile -n xmrsigner --add-data "%VC_REDIST_x86%;." --add-data "%VC_REDIST_x64%;." --add-binary "%EMULATOR_DIR%\Lib\site-packages\pyzbar\libzbar-64.dll;." --add-binary "%EMULATOR_DIR%\Lib\site-packages\pyzbar\libiconv.dll;." --collect-data "seedsigner;seedsigner" --hidden-import PIL._tkinter_finder --collect-submodules PIL --collect-submodules PIL.ImageTk --collect-submodules libiconv -p "%BUILD_DIR%" "%BUILD_DIR\xmrsigner\__main__.py"
+pyinstaller --onefile -n xmrsigner --add-data "%VC_REDIST_x86%;." --add-data "%VC_REDIST_x64%;." --add-binary "%EMULATOR_DIR%\Lib\site-packages\pyzbar\libzbar-64.dll;." --add-binary "%EMULATOR_DIR%\Lib\site-packages\pyzbar\libiconv.dll;." --collect-data "xmrsigner;xmrsigner" --hidden-import PIL._tkinter_finder --collect-submodules PIL --collect-submodules PIL.ImageTk --collect-submodules libiconv -p "%BUILD_DIR%" "%BUILD_DIR\xmrsigner\__main__.py"
 goto end
 
 :clean

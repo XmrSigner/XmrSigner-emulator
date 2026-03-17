@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 COPY requirements.txt /app/
-COPY MoneroSigner/src/ /app/
+COPY XmrSigner/src/ /app/
 COPY src/ /app/
 
 RUN pip install --no-cache-dir -r /app/requirements.txt
