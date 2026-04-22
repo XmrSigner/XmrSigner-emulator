@@ -8,7 +8,10 @@ from .webcamvideostream import WebcamVideoStream
 from xmrsigner.emulator.virtualGPIO import GPIO
 from xmrsigner.hardware.buttons import HardwareButtons
 from xmrsigner.resources import get as res
-from xmrsigner.hardware.camera import Camera, CameraMode
+from xmrsigner.hardware.camera import (
+    Camera,
+    CameraMode
+)
 from .capturewindow import TransparentCaptureWindow
 from .recorder import ScreenRecorder
 
@@ -18,13 +21,16 @@ import tkinter as tk
 
 from PIL import Image, ImageTk
 
-import threading
-import os
+from threading import Thread
+from os import (
+    kill,
+    getpid,
+    path
+)
 from typing import Optional
 from sys import exit
-from typing import List, Union
-from os import path
-import yaml
+from yaml import dump, safe_load
+
 
 EMULATOR_VERSION = '0.7.2'
 VIRTUAL_SCREEN_CAM = 'vScreen'
@@ -32,28 +38,29 @@ CONFIG_FILE = 'xmrsigner-emulator.yml'
 SCREENSHOT_PATH = path.dirname(path.abspath(__file__))
 
 
-def store(key: str, value: Union[None, str, bool, int]) -> None:
+def store(key: str, value: str|bool|int|None) -> None:
     try:
         with open(CONFIG_FILE, 'r') as file:
-            data = yaml.safe_load(file)
+            data = safe_load(file)
     except FileNotFoundError:
         data = {}
 
     data[key] = value
 
     with open(CONFIG_FILE, 'w') as file:
-        yaml.dump(data, file)
+        dump(data, file)
 
-def load(key: str, default: Union[None, str, bool, int] = None) -> Union[None, str, bool, int]:
+
+def load(key: str, default: str|bool|int|None = None) -> str|bool|int|None:
     try:
         with open(CONFIG_FILE, 'r') as file:
-            data = yaml.safe_load(file)
+            data = safe_load(file)
             return data.get(key)
     except (FileNotFoundError, KeyError):
         return default
 
 
-class desktopDisplay(threading.Thread):
+class desktopDisplay(Thread):
     """class for desktop display."""
 
     root=0
@@ -62,13 +69,11 @@ class desktopDisplay(threading.Thread):
     def __init__(self):
         self.width = 240
         self.height = 240
-        self.available_cameras: List[int] = [] 
+        self.available_cameras: list[int] = []
         self.recorder: ScreenRecorder = ScreenRecorder(path.join(SCREENSHOT_PATH, 'xmrsigner-{{ timestamp }}.gif'))
-
         # Multithreading
-        threading.Thread.__init__(self)
+        Thread.__init__(self)
         self.start()
-
         self.capture_window = None
         self.capture_window_visible = False
 
@@ -78,13 +83,13 @@ class desktopDisplay(threading.Thread):
         # terminate the main thread forcefully
         from xmrsigner.controller import Controller
         Controller.shutdown()
-        pid = os.getpid()
-        os.kill(pid, 15)  # invite to terminate
+        pid = getpid()
+        kill(pid, 15)  # invite to terminate
         sleep(15)
-        os.kill(pid, 9)  # kill
+        kill(pid, 9)  # kill
 
     def run(self):
-        """run thread"""    
+        """run thread"""
         self.root = tk.Tk()
 
         from xmrsigner.controller import Controller
@@ -94,11 +99,9 @@ class desktopDisplay(threading.Thread):
 
         print("*****************************************************");
         print(title_term);
-        print("https://github.com/DiosDelRayo/monerosigner-emulator");
+        print("https://github.com/XmrSigner/XmrSigner-emulator");
         print("*****************************************************");
-
         self.root.title(title)
-
         self.root.protocol("WM_DELETE_WINDOW", self.callback)
         self.root.geometry("480x260+240+240")
         self.root.maxsize(480, 260)
@@ -106,50 +109,37 @@ class desktopDisplay(threading.Thread):
         self.root.resizable(0, 0)
         self.root.configure(bg='#ED5F00')
         self.root.iconphoto(False, tk.PhotoImage(data=res('icons', 'logo_black_64.png')))
-
         self.label=Label(self.root)
         self.label.pack()
-
         self.joystick=Frame(self.root)
         self.joystick.pack()
         self.joystick.place(x=20, y=85)
         self.joystick.configure(bg='#ED5F00')
-
         pixel = tk.PhotoImage(width=1, height=1)
-
-
         self.btnL = Button(self.joystick, image=pixel,  width=20, height=20,  command = HardwareButtons.KEY_LEFT_PIN, bg='black')
         self.btnL.grid(row=1, column=0)
         self.bindButtonClick(self.btnL)
-
         self.btnR = Button(self.joystick, image=pixel,  width=20, height=20, command = HardwareButtons.KEY_RIGHT_PIN, bg='black')
         self.btnR.grid(row=1, column=2)
         self.bindButtonClick(self.btnR)
-
         self.btnC = Button(self.joystick, image=pixel,  width=20, height=20, command = HardwareButtons.KEY_PRESS_PIN, bg='#2C2C2C')
         self.btnC.grid(row=1, column=1)
         self.bindButtonClick(self.btnC)
-
         self.btnU = Button(self.joystick, image=pixel,  width=20, height=20, command = HardwareButtons.KEY_UP_PIN, bg='black')
         self.btnU.grid(row=0, column=1)
         self.bindButtonClick(self.btnU)
-
         self.btnD = Button(self.joystick, image=pixel,  width=20, height=20, command = HardwareButtons.KEY_DOWN_PIN, bg='black')
         self.btnD.grid(row=2, column=1)
         self.bindButtonClick(self.btnD)
-
         self.btn1 = Button(self.root, image=pixel,  width=40, height=20,  command = HardwareButtons.KEY1_PIN, bg='black')
         self.btn1.place(x=400, y=60)
         self.bindButtonClick(self.btn1)
-
         self.btn2 = Button(self.root, image=pixel,  width=40, height=20,  command = HardwareButtons.KEY2_PIN, bg='black')
         self.btn2.place(x=400, y=116)
         self.bindButtonClick(self.btn2)
-
         self.btn3 = Button(self.root, image=pixel,  width=40, height=20,  command = HardwareButtons.KEY3_PIN, bg='black')
         self.btn3.place(x=400, y=172)
         self.bindButtonClick(self.btn3)
-
         self.set_available_cameras(WebcamVideoStream.list_available_cameras())
         if (defaultCam := load('defaultCam')):
             self.camera_var.set(load('defaultCam', self.available_cameras[0]))  # TkInter is so a clusterfuck!!!
@@ -171,19 +161,14 @@ class desktopDisplay(threading.Thread):
 
         self.btnRecord = Button(self.root, text="○", command=self.record_toggle, bg='#ED5F00', fg='#FFFFFF')
         self.btnRecord.place(x=10, y=210)
-
-
         # Add a toggle button for the capture window
         self.capture_window_btn = Button(self.root, text="Area", command=self.toggle_capture_window)
         self.capture_window_btn.place(x=10, y=50)
         self.capture_window_btn.config(width=7, bg='#ED5F00', fg='#FFFFFF')
-
         # Create the transparent capture window
         self.capture_window = TransparentCaptureWindow(self.root, Camera.get_instance().monitor)
-
         self.root.resizable(width = True, height = True)
         self.root.mainloop()
-
 
     def bindButtonClick(self, objBtn):
         objBtn.bind("<Button>", self.buttonDown)
@@ -195,7 +180,7 @@ class desktopDisplay(threading.Thread):
 
     def buttonUp(self, objBtn):
         gpioID = (objBtn.widget.config('command')[-1])
-        GPIO.set_input(gpioID, GPIO.LOW)   
+        GPIO.set_input(gpioID, GPIO.LOW)
 
     def setGPIO(self, pin):
         GPIO.fire_raise_event(pin)
@@ -223,7 +208,7 @@ class desktopDisplay(threading.Thread):
         else:
             print("Camera is not active. Cannot show capture window.")
 
-    def set_available_cameras(self, camera_list: List[int]):
+    def set_available_cameras(self, camera_list: list[int]):
         print(camera_list)
         self.available_cameras = camera_list
         if len(self.available_cameras) > 0:

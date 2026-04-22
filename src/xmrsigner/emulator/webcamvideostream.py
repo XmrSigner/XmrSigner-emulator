@@ -1,7 +1,11 @@
 from threading import Thread
 from time import sleep
-from cv2 import VideoCapture, cvtColor, COLOR_BGR2RGB, resize
-from typing import List, Tuple, Optional
+from cv2 import (
+    VideoCapture,
+    cvtColor,
+    COLOR_BGR2RGB,
+    resize
+)
 
 from .streamdevice import StreamInputDevice
 
@@ -10,15 +14,13 @@ class WebcamVideoStream(StreamInputDevice):
 
     default_camera: int = 0
 
-    def __init__(self, resolution=(320, 240), framerate: int = 32, format: str = 'bgr', camera: Optional[int] = None, **kwargs):
+    def __init__(self, resolution=(320, 240), framerate: int = 32, format: str = 'bgr', camera: int|None = None, **kwargs):
         # initialize the camera
         if not camera:
             camera = self.default_camera
-
         print(f'Using camera {camera}...')
         self.camera = VideoCapture(camera)
         self.set_resolution(resolution)
-
         self.framerate: int = framerate
         # initialize the frame and the variable used to indicate
         # if the thread should be stopped
@@ -46,20 +48,13 @@ class WebcamVideoStream(StreamInputDevice):
                 next_frame = cvtColor(resize(frame, (240,240)),COLOR_BGR2RGB)
                 sleep(1 // self.framerate)
                 self.frame = next_frame
-
-            self.is_stopped = True
-            self.should_stop = False
-            return
-
-        else:
-            self.is_stopped = True
-            self.should_stop = False
-            return
+        self.is_stopped = True
+        self.should_stop = False
 
     def read(self):
         return self.frame
 
-    def single_frame(camera: Optional[int] = None):
+    def single_frame(camera: int|None = None):
         if not camera:
             camera = WebcamVideoStream.default_camera
         print(f'Using camera {camera} for still picture')
@@ -74,12 +69,12 @@ class WebcamVideoStream(StreamInputDevice):
         while not self.is_stopped:
             sleep(0.01)
 
-    def set_resolution(self, resolution: Tuple[int, int]):
+    def set_resolution(self, resolution: tuple[int, int]):
         self.camera.set(3, resolution[0])
-        self.camera.set(4, resolution[1])	
+        self.camera.set(4, resolution[1])
 
     @staticmethod
-    def list_available_cameras(max_cams_to_try: int = 10) -> List[int]:
+    def list_available_cameras(max_cams_to_try: int = 10) -> list[int]:
         index = 0
         all_cams = []
         while index < max_cams_to_try:
@@ -95,6 +90,6 @@ class WebcamVideoStream(StreamInputDevice):
         return all_cams
 
     @classmethod
-    def set_default_camera(cls, camera: Optional[int] = None) -> None:
+    def set_default_camera(cls, camera: int|None = None) -> None:
         print(f'Changed default camera to: {camera}')
-        cls.default_camera = camera if camera is not None else 0
+        cls.default_camera = camera or 0

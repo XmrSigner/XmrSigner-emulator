@@ -12,20 +12,16 @@ class TransparentCaptureWindow:
         self.window.overrideredirect(True)  # Remove window decorations
         self.canvas = tk.Canvas(self.window, highlightthickness=0, bg=None)
         self.canvas.pack(fill=tk.BOTH, expand=True)
-        
         self.update_geometry()
-        
         self.canvas.bind('<ButtonPress-1>', self.start_move)
         self.canvas.bind('<ButtonRelease-1>', self.stop_move)
         self.canvas.bind('<B1-Motion>', self.do_move)
-        
         self.window.bind('<KeyPress-Up>', lambda e: self.move(0, -1))
         self.window.bind('<KeyPress-Down>', lambda e: self.move(0, 1))
         self.window.bind('<KeyPress-Left>', lambda e: self.move(-1, 0))
         self.window.bind('<KeyPress-Right>', lambda e: self.move(1, 0))
         self.window.bind('<KeyPress-plus>', lambda e: self.zoom(1.1))
         self.window.bind('<KeyPress-minus>', lambda e: self.zoom(0.9))
-        
         self.move_x = 0
         self.move_y = 0
 

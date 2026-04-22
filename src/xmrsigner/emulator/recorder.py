@@ -1,6 +1,5 @@
 from PIL import Image
 from time import time
-from typing import Optional, List, Tuple
 from pathlib import Path
 
 
@@ -8,9 +7,9 @@ class ScreenRecorder:
 
     def __init__(self, filename: str):
         self.recording = False
-        self.frames: List[Tuple[Image, int]] = []
-        self.last_frame: Optional[Image] = None
-        self.last_frame_time: Optional[int] = None
+        self.frames: list[tuple[Image, int]] = []
+        self.last_frame: Image|None = None
+        self.last_frame_time: int|None = None
         self.output_filename = filename
 
     def record(self) -> None:

@@ -7,7 +7,6 @@ from xmrsigner.models.singleton import Singleton
 
 
 class HardwareButtons(Singleton):
-    
 
     KEY_UP_PIN = 6
     KEY_DOWN_PIN = 19
@@ -177,7 +176,7 @@ class HardwareButtonsConstants:
 
     KEY1 = 21
     KEY2 = 20
-    KEY3 = 16        
+    KEY3 = 16
 
     OVERRIDE = 1000
 

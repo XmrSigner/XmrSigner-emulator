@@ -8,7 +8,6 @@ from xmrsigner.emulator.desktopDisplay import desktopDisplay
 from xmrsigner.models.singleton import ConfigurableSingleton
 
 
-
 class Renderer(ConfigurableSingleton):
     buttons = None
     canvas_width: int = 0
@@ -17,7 +16,6 @@ class Renderer(ConfigurableSingleton):
     draw: ImageDraw.ImageDraw = None
     disp: desktopDisplay = None
     lock: Lock = Lock()
-
 
     @classmethod
     def configure_instance(cls):
@@ -34,7 +32,6 @@ class Renderer(ConfigurableSingleton):
         renderer.canvas = Image.new('RGB', (renderer.canvas_width, renderer.canvas_height))
         renderer.draw = ImageDraw.Draw(renderer.canvas)
 
-
     def show_image(
             self,
             image: Optional[Image] = None,
@@ -45,18 +42,14 @@ class Renderer(ConfigurableSingleton):
             # Use the incoming image as the canvas and immediately render
             self.disp.ShowImage(image, 0, 0)
             return
-
         if alpha_overlay:
             if image == None:
                 image = self.canvas
             image = Image.alpha_composite(image, alpha_overlay)
-
         if image:
             # Always write to the current canvas, rather than trying to replace it
             self.canvas.paste(image)
-
         self.disp.ShowImage(self.canvas, 0, 0)
-
 
     def show_image_pan(
             self,
@@ -89,18 +82,12 @@ class Renderer(ConfigurableSingleton):
                 # We've moved too far; back up and undo that last move.
                 cur_y -= rate_y
                 rate_y = 0
-
             crop = image.crop((cur_x, cur_y, cur_x + self.canvas_width, cur_y + self.canvas_height))
-
             if alpha_overlay:
                 crop = Image.alpha_composite(crop, alpha_overlay)
-
             # Always keep a copy of the current display in the canvas
             self.canvas.paste(crop)
-
             self.disp.ShowImage(crop, 0, 0)
-
-
 
     def display_blank_screen(self):
         self.draw.rectangle((0, 0, self.canvas_width, self.canvas_height), outline=0, fill=0)

@@ -4,7 +4,6 @@ from cv2 import cvtColor, COLOR_RGBA2RGB
 import pyscreenshot as ImageGrab
 from threading import Thread
 from time import sleep
-from typing import Dict, Tuple, Optional
 from random import randint
 
 from .streamdevice import StreamInputDevice
@@ -30,23 +29,23 @@ class Monitor:
         self.screen_width = width
         self.screen_height = height
 
-    def center(self) -> Tuple[int, int]:
+    def center(self) -> tuple[int, int]:
         return (self.left + int((self.width * self.zoom) // 2), self.top + int((self.height * self.zoom) // 2))
 
     def xy(
         self,
-        center: Optional[Tuple[int, int]],
-        width: Optional[int] = None,
-        height: Optional[int] = None,
-        zoom: Optional[int] = None
-    ) -> Tuple[int, int]:
+        center: tuple[int, int]|None,
+        width: int|None = None,
+        height: int|None = None,
+        zoom: int|None = None
+    ) -> tuple[int, int]:
         x, y = center or (self.left, self.top)
         w = width or self.width
         h = height or self.height
         z = zoom or self.zoom
         return (x - int(w * z), y - int(h * z))
 
-    def correct_xy(self, x: int, y: int, zoom: Optional[int] = None) -> Tuple[int, int]:
+    def correct_xy(self, x: int, y: int, zoom: int|None = None) -> tuple[int, int]:
         z = zoom or self.zoom
         if x < 0:
             x = 0
@@ -58,33 +57,33 @@ class Monitor:
             y = self.screen_height - int(self.height * z)
         return (x, y)
 
-    def native_resolution(self) -> Tuple[int, int]:
+    def native_resolution(self) -> tuple[int, int]:
         return (self.width, self.height)
 
-    def zoom_resolution(self) -> Tuple[int, int]:
+    def zoom_resolution(self) -> tuple[int, int]:
         return (int(self.width * self.zoom), int(self.height * self.zoom))
 
     def coords(
         self,
-        left: Optional[int] = None,
-        top: Optional[int] = None,
-        width: Optional[int] = None,
-        height: Optional[int] = None,
-        zoom: Optional[int] = None
-    ) -> Tuple[Tuple[int, int], Tuple[int, int]]:
+        left: int|None = None,
+        top: int|None = None,
+        width: int|None = None,
+        height: int|None = None,
+        zoom: int|None = None
+    ) -> tuple[tuple[int, int], tuple[int, int]]:
         return (((left or self.left), top or self.top), (left or self.left + int((width or self.width) * (zoom or self.zoom)), (top or self.top) + int((height or self.height) * (zoom or self.zoom))))
 
-    def bbox(self) -> Tuple[int, int, int, int]:
+    def bbox(self) -> tuple[int, int, int, int]:
         coords = self.coords()
         return (coords[0][0], coords[0][1], coords[1][0], coords[1][1])
 
     def is_coord_in_screen(self, x: int, y: int) -> bool:
         return 0 <= x <= self.screen_width and 0 <= y <= self.screen_height
 
-    def are_coords_in_screen(self, coords: Tuple[Tuple[int, int], Tuple[int, int]]) -> bool:
+    def are_coords_in_screen(self, coords: tuple[tuple[int, int], tuple[int, int]]) -> bool:
         return self.is_coord_in_screen(coords[0][0], coords[0][1]) and self.is_coord_in_screen(coords[1][0], coords[1][1])
 
-    def rectangle(self) -> Tuple[int, int, int, int]:
+    def rectangle(self) -> tuple[int, int, int, int]:
         return (self.top, self.left, int(self.width * self.zoom), int(self.height * self.zoom))
 
     def adjust_zoom(self, zoom_level: float = 1.0, use_max: bool = True) -> bool:
@@ -126,7 +125,7 @@ class Monitor:
         x, y = self.xy((x, y))
         return self.move_to_xy(x, y, use_max)
 
-    def __dict__(self) -> Dict:
+    def __dict__(self) -> dict:
         return {'top': self.top, 'left': self.left, 'width': int(self.width * self.zoom), 'height': int(self.height * self.zoom)}
 
 
