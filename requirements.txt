@@ -8,6 +8,6 @@ tk==0.1.0
 typing_extensions==4.12.0
 pyzbar @ git+https://github.com/seedsigner/pyzbar.git@c3c237821c6a20b17953efe59b90df0b514a1c03
 urtypes @ git+https://github.com/selfcustody/urtypes.git@7fb280eab3b3563dfc57d2733b0bf5cbc0a96a6a
-monero @ git+https://github.com/MoneroSDK/ots-python.git#egg=ots-python
+ots @ git+https://github.com/MoneroSDK/ots-python.git#egg=ots
 pyscreenshot==3.1
 psutil==6.0.0
