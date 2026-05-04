@@ -42,7 +42,7 @@ from xmrsigner.models.settings_definition import (
 settings = Settings.get_instance()
 settings.set_value(
     Setting.CAMERA_ROTATION,
-    CameraRotation.ROTATION__270
+    CameraRotation.ROTATION_270
 )  # fix camera rotation for emulator
 
 

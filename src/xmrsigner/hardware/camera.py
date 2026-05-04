@@ -3,7 +3,7 @@ from PIL import Image
 #from xmrsigner.hardware.pivideostream import PiVideoStream
 from xmrsigner.emulator.webcamvideostream import WebcamVideoStream
 from xmrsigner.emulator.screencapture import ScreenCapture, Monitor
-from xmrsigner.models.settings import Settings, SettingsConstants
+from xmrsigner.models.settings import Settings, Setting
 from xmrsigner.models.singleton import Singleton
 from enum import Enum
 
@@ -29,7 +29,7 @@ class Camera(Singleton):
         if cls._instance is None:
             cls._instance = cls.__new__(cls)
             cls._instance._monitor = Monitor(width=512, height=384)
-            cls._instance._camera_rotation = int(Settings.get_instance().get_value(SettingsConstants.SETTING__CAMERA_ROTATION))
+            cls._instance._camera_rotation = int(Settings.get_instance().get_value(Setting.CAMERA_ROTATION))
         return cls._instance
 
 
@@ -39,7 +39,7 @@ class Camera(Singleton):
 
         if self._current_mode == CameraMode.WebCam:
             self._video_stream = WebcamVideoStream(resolution=resolution, framerate=framerate, format=format)
-            self._camera_rotation = int(Settings.get_instance().get_value(SettingsConstants.SETTING__CAMERA_ROTATION))
+            self._camera_rotation = int(Settings.get_instance().get_value(Setting.CAMERA_ROTATION))
             self._video_stream.start()
         elif self._current_mode == CameraMode.Screen:
             self._monitor.width = resolution[0]
