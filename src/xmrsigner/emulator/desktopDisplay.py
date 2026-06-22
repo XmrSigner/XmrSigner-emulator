@@ -32,7 +32,7 @@ from sys import exit
 from yaml import dump, safe_load
 
 
-EMULATOR_VERSION = '0.7.2'
+EMULATOR_VERSION = ''
 VIRTUAL_SCREEN_CAM = 'vScreen'
 CONFIG_FILE = 'xmrsigner-emulator.yml'
 SCREENSHOT_PATH = path.dirname(path.abspath(__file__))
