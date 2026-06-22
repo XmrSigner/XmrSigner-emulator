@@ -36,7 +36,7 @@ desktopDisplay.CONFIG_FILE = path.join(
 desktopDisplay.SCREENSHOT_PATH = get_executable_file_path()
 from xmrsigner.models.settings import Settings
 from xmrsigner.models.settings_definition import (
-    SettingsConstants,
+    Setting,
     SettingsDefinition
 )
 settings = Settings.get_instance()

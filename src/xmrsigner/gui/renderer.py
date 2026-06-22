@@ -2,7 +2,7 @@ from PIL import Image, ImageDraw
 from threading import Lock
 from typing import Optional
 
-from xmrsigner.gui.components import Fonts, GUIConstants
+from xmrsigner.gui.components import Fonts, Theme
 #from xmrsigner.hardware.ST7789 import ST7789
 from xmrsigner.emulator.desktopDisplay import desktopDisplay
 from xmrsigner.models.singleton import ConfigurableSingleton
