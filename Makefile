@@ -5,7 +5,7 @@ EMULATOR_DIR=.
 DIST_DIR=dist
 BUILD_DIR=build
 VIDEO_DEVICE := /dev/video0
-VERSION := $(shell grep VERSION $(XMR_SIGNER_DIR)/src/xmrsigner/controller.py | awk -F'"' '{ print $$2 }')
+VERSION := $(shell grep VERSION $(XMR_SIGNER_DIR)/src/xmrsigner/controller.py | awk -F"'" '{ print $$2 }')
 
 default: load
 
@@ -44,7 +44,6 @@ executable: clean
 		--onefile\
 		-n xmrsigner-$(VERSION)\
 		--add-data "$(BUILD_DIR)/xmrsigner/resources:xmrsigner/resources"\
-		--add-binary "$(BUILD_DIR)/../monero-wallet-rpc:."\
 		--collect-all xmrsigner\
 		--collect-data "xmrsigner:xmrsigner"\
 		--hidden-import PIL._tkinter_finder\
