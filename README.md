@@ -3,16 +3,12 @@
 
 ![Emulator window](img/screen.png)
 
-
-## Todo
-See the separate [Todo list](Todo.md)
-
 ## How it works
 A new display driver that replaces the existing _SeedSigner ST7789 1.3_ driver, making possible to execute the device in a desktop enviroment.
 
 > Use it with the integrated buttons or with your keyboard ( Arrow Keys, Enter, 1,2,3 )
 
-The Emulator will probably not work with [SeedSigner](https://github.com/SeedSigner/seedsigner) anymore and is only tested with [XmrSigner](https://github.com/XmrSigner/xmrsigner).
+The Emulator will probably not work with [SeedSigner](https://github.com/SeedSigner/seedsigner) anymore and is only tested with [XmrSigner](https://github.com/XmrSigner/xmrsigner) >= 0.11.0.
 
 To run the **XmrSigner Emulator** on Linux you need to clone [XmrSigner](https://github.com/XmrSigner/xmrsigner) and [XmrSigner Emulator](https://github.com/XmrSigner/XmrSigner-emulator) in the same folder, then create a virtual environment with `python3 -m venv .emulator && source .emulator/bin/activate`, `make install`, `make load` and `make run` and you are running on Linux the the emulator. On Windows or MacOS I'm not yet aware if there is a an overlay file system (`mount -t overlay`) which is used to run the emulator without to touch anything on any repository.
 
@@ -59,7 +55,7 @@ source bin/activate
 make load && make run; make unload
 ```
 
-### Windows
+### Windows (untested for current versions)
 Run the following script to install dependencies:
 ```
 powershell -Command "& {Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/DiosDelRayo/xmrsigner-emulator/master/dependencies.ps1?v=' + (Get-Date -Format 'yyyyMMddHHmmss')))}"
