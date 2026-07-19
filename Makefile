@@ -1,4 +1,4 @@
-XMR_SIGNER_DIR := ../XmrSigner
+XMR_SIGNER_DIR := ../xmrsigner
 WORK_COPY_DIR := ./XmrSigner
 DOCKER_CONTAINER_NAME := vthor/xmrsigner-emulator
 EMULATOR_DIR=.
@@ -47,6 +47,7 @@ executable: clean
 		--collect-all xmrsigner\
 		--collect-data "xmrsigner:xmrsigner"\
 		--hidden-import PIL._tkinter_finder\
+		--collect-submodules ots\
 		--collect-submodules PIL\
 		--collect-submodules PIL.ImageTk\
 		-p $(BUILD_DIR) $(BUILD_DIR)/xmrsigner/__main__.py

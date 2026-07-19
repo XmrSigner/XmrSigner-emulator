@@ -10,20 +10,30 @@ See the separate [Todo list](Todo.md)
 ## How it works
 A new display driver that replaces the existing _SeedSigner ST7789 1.3_ driver, making possible to execute the device in a desktop enviroment.
 
->Use it with the integrated buttons or with your keyboard ( Arrow Keys, Enter, 1,2,3 )
+> Use it with the integrated buttons or with your keyboard ( Arrow Keys, Enter, 1,2,3 )
 
-The Emulator should still work with [SeedSigner](https://github.com/SeedSigner/seedsigner), but is only tested with [XmrSigner](https://github.com/XmrSigner/xmrsigner).
+The Emulator will probably not work with [SeedSigner](https://github.com/SeedSigner/seedsigner) anymore and is only tested with [XmrSigner](https://github.com/XmrSigner/xmrsigner).
 
-To run the **XmrSigner Emulator** on Linux you need to clone [XmrSigner](https://github.com/XmrSigner/xmrsigner) and [XmrSigner Emulator](https://github.com/XmrSigner/xmrsigner-emulator) in the same folder, then create a virtual environment with `python3 -m venv .`, `make install`, `make load` and `make run` and you are running on Linux the the emulator. On Windows or MacOS I'm not yet aware if there is a an overlay file system (`mount -t overlay`) which is used to run the emulator without to touch anything on any repository.
+To run the **XmrSigner Emulator** on Linux you need to clone [XmrSigner](https://github.com/XmrSigner/xmrsigner) and [XmrSigner Emulator](https://github.com/XmrSigner/XmrSigner-emulator) in the same folder, then create a virtual environment with `python3 -m venv .emulator && source .emulator/bin/activate`, `make install`, `make load` and `make run` and you are running on Linux the the emulator. On Windows or MacOS I'm not yet aware if there is a an overlay file system (`mount -t overlay`) which is used to run the emulator without to touch anything on any repository.
 
 If you have more then one camera on the system there will appear a dropdown list on the upper left corner to select the camera which will be used next time.
 
-Planed features:
-- [x] Build executable for linux on linux
-- [x] Build executable for win32 on Windows
-- [x] ~~Build AppImage for MacOS on MacOS~~ For MacOS try docker
+Only tested on linux.
 
 ## Quickstart (Linux, win32, MacOS coming soon)
+
+### First you need to have OTS library installed on your system, for now:
+
+#### For Linux
+```
+git clone -b remerge_otslib --recursive https://github.com/MoneroSDK/monero-ots.git
+cd monero-ots
+mkdir -p build
+cd build
+cmake ../ots/CMakeList.txt
+make
+sudo make install
+```
 
 ### Linux
 Do following in your console:
@@ -31,10 +41,10 @@ Do following in your console:
 mkdir -p xmrsigner
 cd xmrsigner
 git clone https://github.com/XmrSigner/xmrsigner.git
-git clone https://github.com/XmrSigner/xmrsigner-emulator
+git clone https://github.com/XmrSigner/XmrSigner-emulator
 cd xmrsigner-emulator
-python3 -m venv .
-source bin/activate
+python3 -m venv .emulator
+source .emulator/bin/activate
 make install
 make load
 make run
@@ -57,7 +67,7 @@ powershell -Command "& {Invoke-Expression ((New-Object System.Net.WebClient).Dow
 
 You need to install also [vcredist](https://www.microsoft.com/en-US/download/details.aspx?id=40784) for your machine.
 
-Then you can build the executable with:
+Then you can build the executable with (not tested with current versions):
 ```
 .\quickstart.bat executable
 ```
@@ -82,7 +92,8 @@ VIDEO_DEVICE=/dev/video0
 docker run -e DISPLAY=:0 --device=${VIDEO_DEVICE} vthor/xmrsigner-emulator
 ```
 
-## Executables, as soon I have a build chain I will frequently release them in Releases
+## Executables
+Linux executables can be found in the github releases.
 
 ## Thank you
 
