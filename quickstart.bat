@@ -1,6 +1,6 @@
 @echo off
 
-set XMR_SIGNER_DIR=..\XmrSigner
+set XMR_SIGNER_DIR=..\xmrsigner
 set EMULATOR_DIR=.
 set DIST_DIR=dist
 set BUILD_DIR=build
